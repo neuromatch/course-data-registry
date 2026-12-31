@@ -8,7 +8,7 @@
 
 **Tech Stack:** Python 3.14 (pinned; `requires-python >= 3.11`), ruamel.yaml, jsonschema, requests, huggingface_hub, pytest, hatchling, ruff, uv.
 
-**Spec:** `docs/superpowers/specs/2026-12-30-course-data-registry-design.md` and `SPEC.md` (committed in Task 1) — the shared contract tab plus the Registry repo spec.
+**Spec:** `docs/specs/2026-12-30-course-data-registry-design.md` and `SPEC.md` (committed in Task 1) — the shared contract tab plus the Registry repo spec.
 
 ## Global Constraints
 
@@ -74,7 +74,7 @@ course-data-registry/
 ### Task 1: Scaffolding, SPEC.md, conventions
 
 **Files:**
-- Create: `pyproject.toml`, `.tool-versions`, `ruff.toml`, `SPEC.md`, `src/registry_tools/__init__.py`, `src/registry_tools/cli.py` (stub), `tests/test_cli.py`, `docs/superpowers/specs/2026-12-30-course-data-registry-design.md` (exists), `docs/superpowers/plans/2026-12-30-course-data-registry.md` (this file)
+- Create: `pyproject.toml`, `.tool-versions`, `ruff.toml`, `SPEC.md`, `src/registry_tools/__init__.py`, `src/registry_tools/cli.py` (stub), `tests/test_cli.py`, `docs/specs/2026-12-30-course-data-registry-design.md` (exists), `docs/plans/2026-12-30-course-data-registry.md` (this file)
 - Create branch: `registry-tools` off `main`
 
 **Interfaces:**
