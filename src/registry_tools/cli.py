@@ -9,6 +9,7 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
+from registry_tools.add_entry import cmd_add_entry as _cmd_add_entry
 from registry_tools.model import RegistryLoadError, load_registry, validate
 
 SUBCOMMANDS = ("validate", "add-entry", "check-links", "check-notebooks", "publish")
@@ -33,8 +34,7 @@ def cmd_validate(argv: argparse.Namespace) -> int:
 
 def cmd_add_entry(argv: argparse.Namespace) -> int:
     """Add entries for the files of a published Zenodo record."""
-    print("add-entry: not implemented")
-    return 0
+    return _cmd_add_entry(argv)
 
 
 def cmd_check_links(argv: argparse.Namespace) -> int:
@@ -74,7 +74,23 @@ def build_parser() -> argparse.ArgumentParser:
         if name == "validate":
             sub.add_argument("path", nargs="?", type=Path, default=Path("registry.yaml"),
                              help="path to registry.yaml (default: ./registry.yaml)")
+        elif name == "add-entry":
+            sub.add_argument("--record", type=int, required=True,
+                             help="Zenodo record id (must be published)")
+            sub.add_argument("--prefix", required=True,
+                             help="key prefix COURSE/SECTION, e.g. cn/w1d2")
+            sub.add_argument("--files", type=_csv, default=None,
+                             help="comma-separated file names within the record (default: all)")
+            sub.add_argument("--used-by", type=_csv, default=None,
+                             help="comma-separated notebook names using these files")
+            sub.add_argument("--no-mirror", action="store_true",
+                             help="skip the Hugging Face mirror upload")
     return parser
+
+
+def _csv(value: str) -> list[str]:
+    """Split a comma-separated CLI value, dropping empties."""
+    return [part.strip() for part in value.split(",") if part.strip()]
 
 
 def main(argv: Sequence[str] | None = None) -> int:
