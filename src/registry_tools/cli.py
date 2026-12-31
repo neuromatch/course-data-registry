@@ -10,6 +10,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from registry_tools.add_entry import cmd_add_entry as _cmd_add_entry
+from registry_tools.links import cmd_check_links as _cmd_check_links
 from registry_tools.model import RegistryLoadError, load_registry, validate
 
 SUBCOMMANDS = ("validate", "add-entry", "check-links", "check-notebooks", "publish")
@@ -39,8 +40,7 @@ def cmd_add_entry(argv: argparse.Namespace) -> int:
 
 def cmd_check_links(argv: argparse.Namespace) -> int:
     """Check every download link in the registry."""
-    print("check-links: not implemented")
-    return 0
+    return _cmd_check_links(argv)
 
 
 def cmd_check_notebooks(argv: argparse.Namespace) -> int:
@@ -85,6 +85,12 @@ def build_parser() -> argparse.ArgumentParser:
                              help="comma-separated notebook names using these files")
             sub.add_argument("--no-mirror", action="store_true",
                              help="skip the Hugging Face mirror upload")
+        elif name == "check-links":
+            sub.add_argument("--changed", default=None, metavar="BASE_REF",
+                             help="check only entries changed since this git ref "
+                                  "(full mode: also verifies sha256)")
+            sub.add_argument("--report", type=Path, default=None, metavar="PATH",
+                             help="write a Markdown report to PATH")
     return parser
 
 
