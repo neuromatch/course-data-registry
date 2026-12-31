@@ -12,6 +12,7 @@ from pathlib import Path
 from registry_tools.add_entry import cmd_add_entry as _cmd_add_entry
 from registry_tools.links import cmd_check_links as _cmd_check_links
 from registry_tools.model import RegistryLoadError, load_registry, validate
+from registry_tools.notebooks import cmd_check_notebooks as _cmd_check_notebooks
 
 SUBCOMMANDS = ("validate", "add-entry", "check-links", "check-notebooks", "publish")
 
@@ -45,8 +46,7 @@ def cmd_check_links(argv: argparse.Namespace) -> int:
 
 def cmd_check_notebooks(argv: argparse.Namespace) -> int:
     """Check fetch("...") names in notebooks against the registry."""
-    print("check-notebooks: not implemented")
-    return 0
+    return _cmd_check_notebooks(argv)
 
 
 def cmd_publish(argv: argparse.Namespace) -> int:
@@ -91,6 +91,11 @@ def build_parser() -> argparse.ArgumentParser:
                                   "(full mode: also verifies sha256)")
             sub.add_argument("--report", type=Path, default=None, metavar="PATH",
                              help="write a Markdown report to PATH")
+        elif name == "check-notebooks":
+            sub.add_argument("paths", nargs="*", default=None,
+                             help="notebooks/modules to scan (default: ., recursively)")
+            sub.add_argument("--registry", default="registry.yaml",
+                             help="registry file, git ref, or URL (default: ./registry.yaml)")
     return parser
 
 
