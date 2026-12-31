@@ -234,3 +234,14 @@ def test_changed_keys(tmp_path: Path):
     reg.write_text(VALID.replace(SHA, "c" * 64) + "\n" + SECOND)
     changed = changed_keys("HEAD", reg)
     assert changed == {"cn/w1d2/example_spikes.npz", "cn/w1d3/tutorial1.pdf"}
+
+def test_changed_keys_missing_base_treats_all_as_changed(tmp_path: Path):
+    repo = tmp_path
+    (repo / "README.md").write_text("no registry here\n")
+    _git(repo, "init", "-q")
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-qm", "init")
+    reg = repo / "registry.yaml"
+    reg.write_text(TWO_ENTRIES)
+    assert changed_keys("HEAD", reg) == {"cn/w1d2/example_spikes.npz",
+                                         "cn/w1d3/tutorial1.pdf"}

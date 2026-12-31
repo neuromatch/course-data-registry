@@ -1,0 +1,40 @@
+# Release: on a YYYY.N tag push, validate and publish registry.yaml to the
+# Hugging Face dataset, tagging the upload commit. On manual dispatch, the
+# same path as a dry run (no token needed) so it can be rehearsed anytime.
+name: Release
+
+on:
+  push:
+    tags:
+      - "[0-9]+\\.[0-9]+"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to dry-run (e.g. 2027.1)"
+        required: true
+        default: "2027.1"
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v10.3.2
+        with:
+          version-file: .tool-versions
+      - run: uv sync
+
+      - run: uv run registry validate
+
+      - name: Publish the tag
+        if: github.event_name == 'push'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: uv run registry publish --tag "$GITHUB_REF_NAME"
+
+      - name: Dry run
+        if: github.event_name == 'workflow_dispatch'
+        run: uv run registry publish --dry-run --tag "${{ inputs.tag }}"

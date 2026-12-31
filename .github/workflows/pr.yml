@@ -1,0 +1,55 @@
+# CI on pull requests: lint, validate + unit tests, changed-entry link check,
+# and a self-test of the reusable check-notebooks workflow against the
+# fixture notebooks. Forks get no secrets (plain `pull_request`, not
+# `pull_request_target`).
+name: PR
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v10.3.2
+        with:
+          version-file: .tool-versions
+      - run: uv sync --extra dev
+      - run: uv run ruff check .
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v10.3.2
+        with:
+          version-file: .tool-versions
+      - run: uv sync --extra test
+      - run: uv run registry validate
+      - run: uv run pytest
+
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v10.3.2
+        with:
+          version-file: .tool-versions
+      - run: uv sync
+      - name: Fetch main so --changed has a base
+        run: git fetch origin main
+      - run: uv run registry check-links --changed origin/main
+
+  # Self-test of the reusable workflow: scan the fixture notebooks against
+  # this PR's own registry.yaml.
+  notebooks:
+    uses: ./.github/workflows/check-notebooks.yml
+    with:
+      registry: HEAD
+      paths: tests/fixtures

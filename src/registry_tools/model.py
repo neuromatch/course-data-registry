@@ -181,15 +181,20 @@ def changed_keys(base_ref: str, registry_path: Path) -> set[str]:
         cwd=registry_path.parent, capture_output=True, text=True,
     )
     if base_run.returncode != 0:
-        raise RegistryLoadError(
-            f"cannot read registry.yaml at {base_ref}: {base_run.stderr.strip()}"
-        )
-    base = Registry.from_string(base_run.stdout)
+        if "not in" in base_run.stderr or "does not exist" in base_run.stderr:
+            # e.g. main has no registry yet: everything is new
+            base = None
+        else:
+            raise RegistryLoadError(
+                f"cannot read registry.yaml at {base_ref}: {base_run.stderr.strip()}"
+            )
+    else:
+        base = Registry.from_string(base_run.stdout)
     current = load_registry(registry_path)
 
     changed = set()
     for key, entry in current.files.items():
-        if key not in base.files:
+        if base is None or key not in base.files:
             changed.add(str(key))
         elif _dump_entry(entry) != _dump_entry(base.files[key]):
             changed.add(str(key))

@@ -50,7 +50,7 @@ def test_finds_literal_calls():
     nonlit = [c for c in calls if not c.literal]
     assert [c.name for c in literals] == [
         "cn/w1d2/example_spikes.npz",
-        "cn/w1d3/tutorials/tutorial1.pdf",
+        "cn/w1d3/tutorial1.pdf",
         "cn/w1d2/example_spikes.npz",
     ]
     assert len(nonlit) == 1
@@ -78,14 +78,14 @@ def test_missing_name_fails(tmp_path, capsys):
                                          registry=str(reg)))
     out = capsys.readouterr().out
     assert code == 1
-    assert "cn/w1d3/tutorials/tutorial1.pdf" in out
+    assert "cn/w1d3/tutorial1.pdf" in out
     assert "cell" in out  # the problem line carries a location
 
 
 def test_deprecated_name_warns(tmp_path, capsys):
     from registry_tools.notebooks import cmd_check_notebooks
 
-    reg = _registry(tmp_path, extra={"cn/w1d3/tutorials/tutorial1.pdf": ""},
+    reg = _registry(tmp_path, extra={"cn/w1d3/tutorial1.pdf": ""},
                     status="active")
     # make the spikes entry deprecated but keep tutorial1 active
     text = reg.read_text().replace(
@@ -103,7 +103,7 @@ def test_deprecated_name_warns(tmp_path, capsys):
 def test_nonliteral_warns(tmp_path, capsys):
     from registry_tools.notebooks import cmd_check_notebooks
 
-    reg = _registry(tmp_path, extra={"cn/w1d3/tutorials/tutorial1.pdf": ""})
+    reg = _registry(tmp_path, extra={"cn/w1d3/tutorial1.pdf": ""})
     code = cmd_check_notebooks(Namespace(paths=[FIXTURES / "notebook.ipynb"],
                                          registry=str(reg)))
     out = capsys.readouterr().out
@@ -116,7 +116,7 @@ def test_registry_from_url(tmp_path, capsys):
 
     class FakeResponse:
         text = REGISTRY_WITH.format(sha=SHA) + """\
-  cn/w1d3/tutorials/tutorial1.pdf:
+  cn/w1d3/tutorial1.pdf:
     sha256: %s
     urls:
       - https://zenodo.org/records/1/files/x
@@ -178,6 +178,6 @@ def test_unknown_registry_ref_fails(tmp_path, monkeypatch, capsys):
 def test_directory_scan(tmp_path, capsys):
     from registry_tools.notebooks import cmd_check_notebooks
 
-    reg = _registry(tmp_path, extra={"cn/w1d3/tutorials/tutorial1.pdf": ""})
+    reg = _registry(tmp_path, extra={"cn/w1d3/tutorial1.pdf": ""})
     code = cmd_check_notebooks(Namespace(paths=[FIXTURES], registry=str(reg)))
     assert code == 0  # both fixture files are covered by this registry
