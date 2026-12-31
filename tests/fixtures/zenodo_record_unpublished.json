@@ -1,0 +1,211 @@
+{
+ "created": "2026-07-18T12:46:35.824454+00:00",
+ "modified": "2026-07-18T12:46:36.259727+00:00",
+ "id": 21364415,
+ "conceptrecid": "20713882",
+ "doi": "10.5281/zenodo.21364415",
+ "conceptdoi": "10.5281/zenodo.20713882",
+ "doi_url": "https://doi.org/10.5281/zenodo.21364415",
+ "metadata": {
+  "title": "Bilateral hemispheric coupling is widespread but does not strictly predict choice encoding across the mouse brain",
+  "doi": "10.5281/zenodo.21364415",
+  "publication_date": "2026-06-16",
+  "description": "<p>Hemispheric interactions during cognition reflect the division and integration of neural resources required to transform perception into action. Using the IBL Brain-wide Map, comprising large-scale Neuropixels recordings from mice performing a visual decision-making task, we characterize interhemispheric coordination across 39 brain regions during choice behavior. Canonical Correlation Analysis (CCA) applied to bilateral recording sessions reveals that interhemispheric coupling is widespread (r = 0.25\u20130.96) but functionally not predictive of choice encoding: regions with the strongest bilateral synchrony do not necessarily represent the animal's decision most strongly. Zero-lag dominance across regions indicates simultaneous rather than sequential bilateral coordination, though the underlying mechanism remains open. Our findings reveal distinct organizational principles governing interhemispheric coordination and decision-specific lateralization, and provide a reusable pipeline for characterizing bilateral neural dynamics across large-scale recording datasets.</p><p>This micropublication was created as part of the Neuromatch Impact Scholars Program 2025.</p><p>Seminar Recording: <a href=\"https://youtu.be/bG0QwhbYmwc?t=4116\">Watch on YouTube</a></p><p>Project Website: <a href=\"https://impact-scholars.github.io/yegarmina-2026-coupling-predict-choice\">https://impact-scholars.github.io/yegarmina-2026-coupling-predict-choice</a></p><p>Repository: <a href=\"https://github.com/impact-scholars/yegarmina-2026-coupling-predict-choice\">https://github.com/impact-scholars/yegarmina-2026-coupling-predict-choice</a></p>",
+  "access_right": "open",
+  "creators": [
+   {
+    "name": "Anastassiya Yegarmina",
+    "affiliation": "Neuromatch Academy, Neuromatch, Inc.",
+    "orcid": "0009-0005-0791-9866"
+   },
+   {
+    "name": "Hamna Kaleem",
+    "affiliation": "Neuromatch Academy, Neuromatch, Inc",
+    "orcid": "0009-0000-8906-3291"
+   },
+   {
+    "name": "Zahra Samimi",
+    "affiliation": "Neuromatch Academy, Neuromatch, Inc",
+    "orcid": "0009-0004-4217-2318"
+   },
+   {
+    "name": "Maleesha Karawita",
+    "affiliation": "Neuromatch Academy, Neuromatch, Inc.",
+    "orcid": "0009-0006-6644-3279"
+   },
+   {
+    "name": "Nader Nikbakht",
+    "affiliation": "McGovern Institute for Brain Research, MIT",
+    "orcid": "0000-0002-9726-9115"
+   }
+  ],
+  "keywords": [
+   "Canonical Correlation Analysis (CCA)",
+   "International Brain Laboratory (IBL)",
+   "Interhemispheric coupling",
+   "Decision-specific lateralization"
+  ],
+  "related_identifiers": [
+   {
+    "identifier": "https://github.com/impact-scholars/yegarmina-2026-coupling-predict-choice",
+    "relation": "isVersionOf",
+    "scheme": "url"
+   },
+   {
+    "identifier": "https://impact-scholars.github.io/yegarmina-2026-coupling-predict-choice",
+    "relation": "isIdenticalTo",
+    "scheme": "url"
+   },
+   {
+    "identifier": "https://youtu.be/bG0QwhbYmwc?t=4116",
+    "relation": "isSupplementedBy",
+    "scheme": "url"
+   }
+  ],
+  "version": "1.1.0",
+  "resource_type": {
+   "title": "Journal article",
+   "type": "publication",
+   "subtype": "article"
+  },
+  "license": {
+   "id": "cc-by-4.0"
+  },
+  "communities": [
+   {
+    "id": "neuromatch"
+   }
+  ],
+  "relations": {
+   "version": [
+    {
+     "index": 1,
+     "is_last": true,
+     "parent": {
+      "pid_type": "recid",
+      "pid_value": "20713882"
+     }
+    }
+   ]
+  }
+ },
+ "title": "Bilateral hemispheric coupling is widespread but does not strictly predict choice encoding across the mouse brain",
+ "links": {
+  "self": "https://zenodo.org/api/records/21364415",
+  "self_html": "https://zenodo.org/records/21364415",
+  "preview_html": "https://zenodo.org/records/21364415?preview=1",
+  "doi": "https://doi.org/10.5281/zenodo.21364415",
+  "self_doi": "https://doi.org/10.5281/zenodo.21364415",
+  "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.21364415",
+  "reserve_doi": "https://zenodo.org/api/records/21364415/draft/pids/doi",
+  "parent": "https://zenodo.org/api/records/20713882",
+  "parent_html": "https://zenodo.org/records/20713882",
+  "parent_doi": "https://doi.org/10.5281/zenodo.20713882",
+  "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.20713882",
+  "self_iiif_manifest": "https://zenodo.org/api/iiif/record:21364415/manifest",
+  "self_iiif_sequence": "https://zenodo.org/api/iiif/record:21364415/sequence/default",
+  "files": "https://zenodo.org/api/records/21364415/files",
+  "media_files": "https://zenodo.org/api/records/21364415/media-files",
+  "thumbnails": {
+   "10": "https://zenodo.org/api/iiif/record:21364415:figure.png/full/%5E10,/0/default.jpg",
+   "50": "https://zenodo.org/api/iiif/record:21364415:figure.png/full/%5E50,/0/default.jpg",
+   "100": "https://zenodo.org/api/iiif/record:21364415:figure.png/full/%5E100,/0/default.jpg",
+   "250": "https://zenodo.org/api/iiif/record:21364415:figure.png/full/%5E250,/0/default.jpg",
+   "750": "https://zenodo.org/api/iiif/record:21364415:figure.png/full/%5E750,/0/default.jpg",
+   "1200": "https://zenodo.org/api/iiif/record:21364415:figure.png/full/%5E1200,/0/default.jpg"
+  },
+  "latest": "https://zenodo.org/api/records/21364415/versions/latest",
+  "latest_html": "https://zenodo.org/records/21364415/latest",
+  "versions": "https://zenodo.org/api/records/21364415/versions",
+  "draft": "https://zenodo.org/api/records/21364415/draft",
+  "access_links": "https://zenodo.org/api/records/21364415/access/links",
+  "access_grants": "https://zenodo.org/api/records/21364415/access/grants",
+  "access_users": "https://zenodo.org/api/records/21364415/access/users",
+  "access_request": "https://zenodo.org/api/records/21364415/access/request",
+  "access": "https://zenodo.org/api/records/21364415/access",
+  "communities": "https://zenodo.org/api/records/21364415/communities",
+  "communities-suggestions": "https://zenodo.org/api/records/21364415/communities-suggestions",
+  "request_deletion": "https://zenodo.org/api/records/21364415/request-deletion",
+  "file_modification": "https://zenodo.org/api/records/21364415/file-modification",
+  "quota_increase": "https://zenodo.org/api/records/21364415/quota-increase",
+  "requests": "https://zenodo.org/api/records/21364415/requests"
+ },
+ "updated": "2026-07-18T12:46:36.259727+00:00",
+ "recid": "21364415",
+ "revision": 4,
+ "files": [
+  {
+   "id": "4fd4c7a8-6dcd-46d1-8cdd-f378d6bf84f2",
+   "key": "figure.png",
+   "size": 2192731,
+   "checksum": "md5:656b3bcfda9eaffabf2bb71e67e463ec",
+   "links": {
+    "self": "https://zenodo.org/api/records/21364415/files/figure.png/content"
+   }
+  },
+  {
+   "id": "1d6e1069-3122-4bce-88fe-d4572f534265",
+   "key": "source.zip",
+   "size": 7703189,
+   "checksum": "md5:cd0c177d9a9b119460e65007009c138e",
+   "links": {
+    "self": "https://zenodo.org/api/records/21364415/files/source.zip/content"
+   }
+  },
+  {
+   "id": "aa80cc2d-516f-4e1d-a1fd-5cdeb1ddd1ad",
+   "key": "bib.bib",
+   "size": 5082,
+   "checksum": "md5:d64a101603ff4de1bd5755a6b8c4a7c1",
+   "links": {
+    "self": "https://zenodo.org/api/records/21364415/files/bib.bib/content"
+   }
+  },
+  {
+   "id": "aca322c3-d931-4cf8-81ca-474e3e741257",
+   "key": "myst.yml",
+   "size": 2498,
+   "checksum": "md5:da15e0e48412e9ff96e46188ef3b435a",
+   "links": {
+    "self": "https://zenodo.org/api/records/21364415/files/myst.yml/content"
+   }
+  },
+  {
+   "id": "20d4456d-e035-44c4-b6f7-65fc6e166a6d",
+   "key": "publication-provenance.json",
+   "size": 398,
+   "checksum": "md5:498f739541c963ec6e6e4280f0e495ca",
+   "links": {
+    "self": "https://zenodo.org/api/records/21364415/files/publication-provenance.json/content"
+   }
+  },
+  {
+   "id": "e570c4ef-aa75-4983-a462-ffd1b840de18",
+   "key": "paper.pdf",
+   "size": 4450534,
+   "checksum": "md5:d0809c91049220e5c1932d806a0a94ad",
+   "links": {
+    "self": "https://zenodo.org/api/records/21364415/files/paper.pdf/content"
+   }
+  }
+ ],
+ "swh": {},
+ "owners": [
+  {
+   "id": "1638076"
+  }
+ ],
+ "status": "draft",
+ "stats": {
+  "downloads": 200,
+  "unique_downloads": 192,
+  "views": 220,
+  "unique_views": 215,
+  "version_downloads": 112,
+  "version_unique_downloads": 111,
+  "version_unique_views": 133,
+  "version_views": 135
+ },
+ "state": "in_progress",
+ "submitted": true
+}
