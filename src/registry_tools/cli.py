@@ -7,13 +7,27 @@ per problem naming the entry's key.
 import argparse
 import sys
 from collections.abc import Sequence
+from pathlib import Path
+
+from registry_tools.model import RegistryLoadError, load_registry, validate
 
 SUBCOMMANDS = ("validate", "add-entry", "check-links", "check-notebooks", "publish")
 
 
 def cmd_validate(argv: argparse.Namespace) -> int:
     """Validate registry.yaml against the schema and field rules."""
-    print("validate: not implemented")
+    path = Path(argv.path)
+    try:
+        registry = load_registry(path)
+    except RegistryLoadError as exc:
+        print(f"{path}: {exc}")
+        return 1
+    problems = validate(registry)
+    if problems:
+        for problem in problems:
+            print(f"{problem.key}: {problem.message}")
+        return 1
+    print(f"OK: {len(registry.files)} entries")
     return 0
 
 
@@ -57,6 +71,9 @@ def build_parser() -> argparse.ArgumentParser:
     for name in SUBCOMMANDS:
         sub = subparsers.add_parser(name, description=_HANDLERS[name].__doc__)
         sub.set_defaults(func=_HANDLERS[name])
+        if name == "validate":
+            sub.add_argument("path", nargs="?", type=Path, default=Path("registry.yaml"),
+                             help="path to registry.yaml (default: ./registry.yaml)")
     return parser
 
 
