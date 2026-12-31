@@ -25,3 +25,6 @@ registry = "registry_tools.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/registry_tools"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"schema/registry.schema.json" = "registry_tools/registry.schema.json"
