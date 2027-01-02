@@ -1,0 +1,44 @@
+# Weekly full link check. On failure, open (or update) one issue labelled
+# broken-link with the Markdown report as the body.
+name: Weekly link check
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"  # Mondays 09:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v10.3.2
+        with:
+          version-file: .tool-versions
+      - run: uv sync
+
+      - name: Check every link in the registry
+        id: links
+        continue-on-error: true
+        run: uv run registry check-links --report links-report.md
+
+      - name: Open or update the broken-link issue
+        if: steps.links.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create broken-link --color e65f50 \
+            --description "check-links found dead or wrong URLs" 2>/dev/null || true
+          existing=$(gh issue list --label broken-link --state open \
+            --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file links-report.md
+          else
+            gh issue create --label broken-link \
+              --title "Broken links in the registry" \
+              --body-file links-report.md
+          fi

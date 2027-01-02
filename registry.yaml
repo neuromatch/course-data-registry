@@ -1,0 +1,22 @@
+# Neuromatch Academy course data registry.
+# Format: SPEC.md ("The shared contract: registry format"). Keys course/section/file,
+# kept sorted. Entries are never deleted; set status: deprecated instead.
+schema_version: 1
+files:
+  cn/w1d2/example_spikes.npz:
+    sha256: bcd4ca77c5bb5c64fc7ff38625eb7c4856432f056978825850b5ebce7d02db91
+    urls:
+      - https://zenodo.org/records/21364415/files/figure.png?download=1
+    doi: 10.5281/zenodo.21364415
+    licence: CC-BY-4.0
+    source: Placeholder until the pilot record is deposited
+    unpack: none
+    used_by: [W1D2_Tutorial1]
+    status: active
+  cn/w1d3/tutorial1.pdf:
+    sha256: 47dffc9b1fe11f2c9badbd0a43d9a567a348ca43ed9473db1cef32fd27896005
+    urls:
+      - https://zenodo.org/records/21364415/files/bib.bib?download=1
+    licence: CC-BY-4.0
+    used_by: [W1D3_Tutorial1]
+    status: active
