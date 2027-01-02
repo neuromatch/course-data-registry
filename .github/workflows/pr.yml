@@ -18,7 +18,7 @@ jobs:
       - uses: astral-sh/setup-uv@v10.3.2
         with:
           version-file: .tool-versions
-      - run: uv sync --extra dev
+      - run: uv sync
       - run: uv run ruff check .
 
   test:
@@ -28,7 +28,7 @@ jobs:
       - uses: astral-sh/setup-uv@v10.3.2
         with:
           version-file: .tool-versions
-      - run: uv sync --extra test
+      - run: uv sync
       - run: uv run registry validate
       - run: uv run pytest
 

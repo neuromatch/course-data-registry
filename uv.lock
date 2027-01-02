@@ -501,24 +501,25 @@ dependencies = [
     { name = "ruamel-yaml" },
 ]
 
-[package.optional-dependencies]
+[package.dev-dependencies]
 dev = [
-    { name = "ruff" },
-]
-test = [
     { name = "pytest" },
+    { name = "ruff" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "huggingface-hub" },
     { name = "jsonschema" },
-    { name = "pytest", marker = "extra == 'test'" },
     { name = "requests" },
     { name = "ruamel-yaml" },
-    { name = "ruff", marker = "extra == 'dev'" },
 ]
-provides-extras = ["test", "dev"]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest" },
+    { name = "ruff" },
+]
 
 [[package]]
 name = "requests"

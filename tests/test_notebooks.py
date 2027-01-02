@@ -181,3 +181,19 @@ def test_directory_scan(tmp_path, capsys):
     reg = _registry(tmp_path, extra={"cn/w1d3/tutorial1.pdf": ""})
     code = cmd_check_notebooks(Namespace(paths=[FIXTURES], registry=str(reg)))
     assert code == 0  # both fixture files are covered by this registry
+
+
+def test_magics_are_ignored_and_unparseable_cells_warn(tmp_path, capsys):
+    import json
+
+    from registry_tools.notebooks import find_fetch_calls
+
+    nb = {"cells": [
+        {"cell_type": "code", "source": ["%matplotlib inline\n", "fetch('a/b/c.npz')\n"]},
+        {"cell_type": "code", "source": "def broken(:\n"},
+    ]}
+    path = tmp_path / "n.ipynb"
+    path.write_text(json.dumps(nb))
+    calls = find_fetch_calls(path)
+    assert [c.name for c in calls if c.literal] == ["a/b/c.npz"]
+    assert any(c.unparsed for c in calls)

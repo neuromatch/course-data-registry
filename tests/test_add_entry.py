@@ -217,6 +217,13 @@ def test_add_entry_missing_file_fails(repo, fake_mirror, capsys):
     assert list(load_registry(repo).files) == []  # nothing written
 
 
+def test_add_entry_uploads_nothing_when_batch_has_problems(repo, fake_mirror):
+    session = FakeSession(record_payload())
+    code = ae.cmd_add_entry(_argv(files=["figure.png", "nope.npz"]), session=session)
+    assert code == 1
+    assert all(m.uploads == [] for m in FakeMirror.instances)
+
+
 def test_add_entry_idempotent(repo, fake_mirror):
     session = FakeSession(record_payload())
     assert ae.cmd_add_entry(_argv(files=["figure.png"]), session=session) == 0

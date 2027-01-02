@@ -23,6 +23,7 @@ class FetchCall:
     name: str | None
     literal: bool
     location: str
+    unparsed: bool = False
 
 
 def _is_fetch_call(node: ast.Call) -> bool:
@@ -39,9 +40,17 @@ def _is_fetch_call(node: ast.Call) -> bool:
 
 def _calls_in_source(source: str, location_for) -> list[FetchCall]:
     calls: list[FetchCall] = []
+    if source.lstrip().startswith("%%"):
+        return calls  # cell magic (%%bash, %%html...): not Python
+    # IPython magics (%matplotlib, !pip, ?x) aren't Python: blank those lines.
+    source = "\n".join(
+        "" if line.lstrip().startswith(("%", "!", "?")) else line
+        for line in source.splitlines()
+    )
     try:
         tree = ast.parse(source)
     except SyntaxError:
+        calls.append(FetchCall(None, False, location_for(None), unparsed=True))
         return calls
     for node in ast.walk(tree):
         if isinstance(node, ast.Call) and _is_fetch_call(node) and node.args:
@@ -68,7 +77,7 @@ def find_fetch_calls(path: Path) -> list[FetchCall]:
             calls.extend(_calls_in_source(source, lambda node, i=index: f"{path}:cell{i}"))
         return calls
     return _calls_in_source(path.read_text(encoding="utf-8"),
-                            lambda node: f"{path}:{node.lineno}")
+                            lambda node: f"{path}:{node.lineno if node else 1}")
 
 
 def fetch_registry_text(ref: str, session: requests.Session | None = None) -> str:
@@ -114,6 +123,9 @@ def cmd_check_notebooks(argv, session: requests.Session | None = None) -> int:
     failed = False
     for file in files:
         for call in find_fetch_calls(file):
+            if call.unparsed:
+                print(f"warning: {call.location}: cell could not be parsed; fetch() calls not checked")
+                continue
             if not call.literal:
                 print(f"warning: {call.location}: fetch() argument is not a literal")
                 continue

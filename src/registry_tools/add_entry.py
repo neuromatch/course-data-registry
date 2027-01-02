@@ -126,9 +126,14 @@ def build_entries(
 
     selected = files if files else [f.key for f in record.files]
 
-    tmp_root = Path(tmpdir) if tmpdir else Path(tempfile.mkdtemp(prefix="add-entry-"))
+    if tmpdir is None:
+        with tempfile.TemporaryDirectory(prefix="add-entry-") as tmp:
+            return build_entries(record, prefix, files, used_by, mirror, registry,
+                                 session=session, tmpdir=Path(tmp))
+    tmp_root = Path(tmpdir)
     tmp_root.mkdir(parents=True, exist_ok=True)
 
+    downloaded: list = []
     for name in selected:
         zfile = record.file(name)
         if zfile is None:
@@ -142,17 +147,24 @@ def build_entries(
             problems.append(Problem(key=key, message=str(exc)))
             continue
 
-        hf_url = None
-        if mirror is not None:
-            commit_oid = mirror.upload(dest, key)
-            hf_url = f"https://huggingface.co/datasets/{mirror.repo_id}/resolve/{commit_oid}/{key}"
-
         old = registry.files.get(key)
         old_sha = old.get("sha256") if old else None
         if old is not None and old_sha == sha256:
             changes.append(EntryChange(key=key, action="unchanged", old_sha256=old_sha,
                                        new_sha256=sha256, entry=None))
             continue
+
+        downloaded.append((key, zfile, dest, sha256, old, old_sha))
+
+    if problems:
+        # Nothing is mirrored unless the whole batch downloaded and verified.
+        return problems
+
+    for key, zfile, dest, sha256, old, old_sha in downloaded:
+        hf_url = None
+        if mirror is not None:
+            commit_oid = mirror.upload(dest, key)
+            hf_url = f"https://huggingface.co/datasets/{mirror.repo_id}/resolve/{commit_oid}/{key}"
 
         entry = _build_entry(record, zfile, sha256, hf_url, used_by)
         if old is not None:

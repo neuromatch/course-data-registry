@@ -6,7 +6,7 @@
 #              HEAD on a pull request), or an https URL to a registry.yaml.
 #   paths    — space-separated paths to scan (default: ".").
 #
-# registry-tools is installed from the calling repo itself when it *is*
+# registry-tools is installed from the calling repo itself (pyproject name registry-tools) when it *is*
 # course-data-registry (dogfooding: CI tests the code under review), and
 # from the git default ref otherwise.
 name: Check notebooks
@@ -37,7 +37,7 @@ jobs:
 
       - name: Install registry-tools
         run: |
-          if [ -f pyproject.toml ]; then
+          if grep -qs '^name = "registry-tools"' pyproject.toml; then
             uv tool install .
           else
             uv tool install "git+https://github.com/neuromatch/course-data-registry.git"

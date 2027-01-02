@@ -16,9 +16,8 @@ dependencies = [
   "huggingface_hub",
 ]
 
-[project.optional-dependencies]
-test = ["pytest"]
-dev = ["ruff"]
+[dependency-groups]
+dev = ["pytest", "ruff"]
 
 [project.scripts]
 registry = "registry_tools.cli:main"
